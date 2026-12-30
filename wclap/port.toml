@@ -7,13 +7,20 @@ homepage = "https://github.com/igorski/fogpad"
 [upstream]
 repository = "https://github.com/igorski/fogpad"
 commit = "2e861917324fc5b556d4c28b97bb3acc83663d56"
-changes = "Built for WebAssembly with version 3.8.0 of the VST 3 SDK, with the editor as a separate web module. No allocations while processing, a filter that stays stable at sample rates below 40 kHz, no reading past the LFO's table, and damaged states are refused."
+changes = "Built for WebAssembly with version 3.8.0 of the VST 3 SDK, with the editor as a separate web module. No allocations while processing, a filter that stays stable at sample rates below 40 kHz, no reading past the LFO's table, denormal numbers become 0, and damaged states are refused. Small functions that came from tutorials without a licence are written new: the filter, the decimator and the bit crusher."
 
 [[component]]
 name = "mda limiter"
 license = "MIT"
 paths = ["src/limiter.h", "src/limiter.cpp", "src/limiter.tcc"]
 notice = ["src/limiter.h"]
+
+[[component]]
+name = "Freeverb"
+license = "LicenseRef-Public-Domain"
+copyright = ["Based on freeverb by Jezar at Dreampoint (June 2000)"]
+paths = ["src/comb.h", "src/comb.cpp", "src/allpass.h", "src/allpass.cpp", "src/reverbprocess.h", "src/reverbprocess.cpp", "src/reverbprocess.tcc"]
+notice = ["src/comb.h"]
 
 [[component]]
 name = "FogPad artwork"

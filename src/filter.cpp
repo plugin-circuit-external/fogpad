@@ -38,12 +38,9 @@ Filter::Filter() {
     _lfoRange   = _cutoff * _depth;
     _tempCutoff = _cutoff; // used when applying LFO
 
-    _a1 = 0.f;
-    _a2 = 0.f;
-    _a3 = 0.f;
-    _b1 = 0.f;
-    _b2 = 0.f;
-    _c  = 0.f;
+    _gain      = 0.f;
+    _feedback1 = 0.f;
+    _feedback2 = 0.f;
 
     lfo = new Igorski::LFO();
 
@@ -109,7 +106,11 @@ void Filter::process( float* sampleBuffer, int bufferSize, int c )
     for ( int32 i = 0; i < bufferSize; ++i )
     {
         float input  = sampleBuffer[ i ];
-        float output = _a1 * input + _a2 * _in1[ c ] + _a3 * _in2[ c ] - _b1 * _out1[ c ] - _b2 * _out2[ c ];
+
+        // two zeros at half the sample rate, and the two resonating poles
+
+        float zeros  = _gain * input + 2.f * _gain * _in1[ c ] + _gain * _in2[ c ];
+        float output = zeros - _feedback1 * _out1[ c ] - _feedback2 * _out2[ c ];
 
         _in2 [ c ] = _in1[ c ];
         _in1 [ c ] = input;
@@ -197,12 +198,17 @@ void Filter::calculateParameters()
     if ( VST::SAMPLE_RATE < 2.f * VST::FILTER_MAX_FREQ )
         cutoff = std::min( cutoff, .49f * VST::SAMPLE_RATE );
 
-    _c  = 1.f / tan( VST::PI * cutoff / VST::SAMPLE_RATE );
-    _a1 = 1.f / ( 1.f + _resonance * _c + _c * _c );
-    _a2 = 2.f * _a1;
-    _a3 = _a1;
-    _b1 = 2.f * ( 1.f - _c * _c ) * _a1;
-    _b2 = ( 1.f - _resonance * _c + _c * _c ) * _a1;
+    // bilinear transform of the analog low-pass 1 / ( s * s + resonance * s + 1 ), where
+    // s = warp * ( 1 - z ) / ( 1 + z ) and z is a delay of one sample. Collecting the powers of z gives
+    // ( 1 + 2z + zz ) / (( 1 + damping + square ) + ( 2 - 2 * square ) * z + ( 1 - damping + square ) * zz )
+
+    float warp    = 1.f / tan( VST::PI * cutoff / VST::SAMPLE_RATE );
+    float square  = warp * warp;
+    float damping = _resonance * warp;
+
+    _gain      = 1.f / ( 1.f + damping + square );
+    _feedback1 = ( 2.f - 2.f * square ) * _gain;
+    _feedback2 = ( 1.f - damping + square ) * _gain;
 }
 
 void Filter::cacheLFOProperties()

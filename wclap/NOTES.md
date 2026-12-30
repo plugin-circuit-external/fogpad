@@ -17,7 +17,7 @@ The editor draws the same picture as the original's code on a Mac, apart from an
 
 150 random settings of 3 s, half of them with automation, at 44.1 to 192 kHz: our sources give the same samples as the original, built natively
 for both, except where the original reads past the end of its LFO table (below). `module.wasm` is identical in two thirds of them and within
--105 dB in the others, because of the `tan` of another C library.
+-94 dB in the others, because of the `tan` of another C library.
 
 ## Changes to the sources
 
@@ -25,6 +25,9 @@ for both, except where the original reads past the end of its LFO table (below).
 - The LFO read one value past the end of its table when it had counted to exactly the sample rate, and many when the sample rate got lower.
 - At sample rates below 40 kHz the filter's range goes above half of it, where it isn't stable. There it stops just below.
 - Denormal numbers in the reverb become 0, as `undenormalise` was meant to do: WebAssembly can't switch them off, and they are slow on Intel.
+- Filter, decimator and bit crusher are written new from what they do. The original's versions of these few lines came from musicdsp.org (entries
+  38, 124 and 96), which states no licence. They give the same samples.
+- The version in the plugin's description is 1.0.3. It was the names of the macros.
 - A state with a value that isn't 0..1 is refused. Its text field starts empty instead of with whatever was in memory.
 
 ## As in the original

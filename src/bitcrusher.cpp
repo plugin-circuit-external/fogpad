@@ -25,6 +25,8 @@
 #include "calc.h"
 #include <limits.h>
 #include <math.h>
+#include <cmath>
+#include <cstdint>
 
 namespace Igorski {
 
@@ -83,14 +85,19 @@ void BitCrusher::process( float* inBuffer, int bufferSize )
     if ( _bits == 16 && !hasLFO )
         return;
 
-    int bitsPlusOne = _bits + 1;
+    // the output levels are the multiples of the step size within the 16-bit range
+
+    int stepSize = 1 << ( 16 - _bits );
 
     for ( int i = 0; i < bufferSize; ++i )
     {
-        short input = ( short ) (( inBuffer[ i ] * _inputMix ) * SHRT_MAX );
-        short prevent_offset = ( short )( -1 >> bitsPlusOne );
-        input &= ( -1 << ( 16 - _bits ));
-        inBuffer[ i ] = (( input + prevent_offset ) * _outputMix ) / SHRT_MAX;
+        int level = static_cast<int16_t>( static_cast<int32_t>( inBuffer[ i ] * _inputMix * SHRT_MAX ));
+
+        // go down to the closest level, the output is one 16-bit unit below it at every resolution
+
+        float crushed = std::floor( static_cast<float>( level ) / stepSize ) * stepSize - 1.f;
+
+        inBuffer[ i ] = crushed * _outputMix / SHRT_MAX;
 
         if ( hasLFO ) {
             // multiply by .5 and add .5 to make the LFO's bipolar waveform unipolar
@@ -99,7 +106,7 @@ void BitCrusher::process( float* inBuffer, int bufferSize )
 
             // recalculate the current resolution
             calcBits();
-            bitsPlusOne = _bits + 1;
+            stepSize = 1 << ( 16 - _bits );
         }
     }
 }
