@@ -24,6 +24,7 @@ for both, except where the original reads past the end of its LFO table (below).
 - The mix buffers are made in `setupProcessing`, not in `process` whenever the size of a block changes.
 - The LFO read one value past the end of its table when it had counted to exactly the sample rate, and many when the sample rate got lower.
 - At sample rates below 40 kHz the filter's range goes above half of it, where it isn't stable. There it stops just below.
+- Denormal numbers in the reverb become 0, as `undenormalise` was meant to do: WebAssembly can't switch them off, and they are slow on Intel.
 - A state with a value that isn't 0..1 is refused. Its text field starts empty instead of with whatever was in memory.
 
 ## As in the original
