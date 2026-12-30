@@ -12,7 +12,7 @@ VST is a registered trademark of Steinberg Media Technologies GmbH.
 Tried by script in the kit's test page: all twelve knobs, both boxes, the wheel, Command and click for the default, saving and loading the
 state with the editor open and after reopening, and all of it with the audio stopped by the host. The editor grows with its window.
 
-The editor draws the same picture as the original's code on a Mac, apart from antialiasing. The blue of the background is the one in the file,
+The editor draws the same picture as the original's code on a Mac, apart from the lettering (below) and antialiasing. The blue of the background is the one in the file,
 #85bad7: macOS changes it a little on the way to the screen.
 
 150 random settings of 3 s, half of them with automation, at 44.1 to 192 kHz: our sources give the same samples as the original, built natively
@@ -29,6 +29,13 @@ for both, except where the original reads past the end of its LFO table (below).
   38, 124 and 96), which states no licence. They give the same samples.
 - The version in the plugin's description is 1.0.3. It was the names of the macros.
 - A state with a value that isn't 0..1 is refused. Its text field starts empty instead of with whatever was in memory.
+
+## Changes to the pictures
+
+The labels in `background.png` and `version.png` were set in Moon Flower, which is free for personal use only. `wclap/lettering.py` sets them
+new in Amatic SC Bold, with the same places, sizes and colours; nothing else in the pictures is changed. Amatic SC is Copyright 2015 The
+Amatic SC Project Authors (https://github.com/googlefonts/AmaticSC), SIL Open Font License 1.1. No font file is included. The design file,
+which contains parts of the old font, is removed from this branch.
 
 ## As in the original
 

@@ -7,7 +7,7 @@ homepage = "https://github.com/igorski/fogpad"
 [upstream]
 repository = "https://github.com/igorski/fogpad"
 commit = "2e861917324fc5b556d4c28b97bb3acc83663d56"
-changes = "Built for WebAssembly with version 3.8.0 of the VST 3 SDK, with the editor as a separate web module. No allocations while processing, a filter that stays stable at sample rates below 40 kHz, no reading past the LFO's table, denormal numbers become 0, and damaged states are refused. Small functions that came from tutorials without a licence are written new: the filter, the decimator and the bit crusher."
+changes = "Built for WebAssembly with version 3.8.0 of the VST 3 SDK, with the editor as a separate web module. No allocations while processing, a filter that stays stable at sample rates below 40 kHz, no reading past the LFO's table, denormal numbers become 0, and damaged states are refused. Small functions that came from tutorials without a licence are written new: the filter, the decimator and the bit crusher. The labels in the pictures are set in another font, Amatic SC (SIL Open Font License 1.1)."
 
 [[component]]
 name = "mda limiter"
@@ -26,7 +26,7 @@ notice = ["src/comb.h"]
 name = "FogPad artwork"
 kind = "artwork"
 license = "MIT"
-copyright = ["Copyright (c) 2018 Igor Zinken"]
+copyright = ["Copyright (c) 2018 Igor Zinken", "Lettering set in Amatic SC, Copyright 2015 The Amatic SC Project Authors"]
 url = "https://github.com/igorski/fogpad"
 paths = ["resource/background.png", "resource/version.png"]
 notice = ["LICENSE"]
