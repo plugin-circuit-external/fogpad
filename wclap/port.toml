@@ -1,0 +1,25 @@
+title = "FogPad"
+description = "Reverb whose reflections can be frozen, filtered, pitch shifted and ultimately disintegrated"
+authors = ["Igor Zinken"]
+license = "MIT"
+homepage = "https://github.com/igorski/fogpad"
+
+[upstream]
+repository = "https://github.com/igorski/fogpad"
+commit = "2e861917324fc5b556d4c28b97bb3acc83663d56"
+changes = "Built for WebAssembly with version 3.8.0 of the VST 3 SDK, with the editor as a separate web module. No allocations while processing, a filter that stays stable at sample rates below 40 kHz, no reading past the LFO's table, and damaged states are refused."
+
+[[component]]
+name = "mda limiter"
+license = "MIT"
+paths = ["src/limiter.h", "src/limiter.cpp", "src/limiter.tcc"]
+notice = ["src/limiter.h"]
+
+[[component]]
+name = "FogPad artwork"
+kind = "artwork"
+license = "MIT"
+copyright = ["Copyright (c) 2018 Igor Zinken"]
+url = "https://github.com/igorski/fogpad"
+paths = ["resource/background.png", "resource/version.png"]
+notice = ["LICENSE"]

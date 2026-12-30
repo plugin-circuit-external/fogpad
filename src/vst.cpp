@@ -374,6 +374,15 @@ tresult PLUGIN_API FogPad::setState( IBStream* state )
     if ( streamer.readFloat( savedLFOFilterDepth ) == false )
         return kResultFalse;
 
+    // a damaged state changes nothing (the comparison is also false for NaN)
+    for ( float value : { savedReverbSize, savedReverbWidth, savedReverbDryMix, savedReverbWetMix, savedReverbFreeze,
+                          savedReverbPlaybackRate, savedBitResolution, savedBitResolutionChain, savedLFOBitResolution,
+                          savedLFOBitResolutionDepth, savedDecimator, savedFilterCutoff, savedFilterResonance,
+                          savedLFOFilter, savedLFOFilterDepth }) {
+        if ( !( value >= 0.f && value <= 1.f ))
+            return kResultFalse;
+    }
+
     // may fail as this was only added in version 1.0.3.1
     int32 savedBypass = 0;
     if ( streamer.readInt32( savedBypass ) != false ) {
@@ -468,7 +477,7 @@ tresult PLUGIN_API FogPad::setupProcessing( ProcessSetup& newSetup )
 
     VST::SAMPLE_RATE = newSetup.sampleRate;
 
-
+    reverbProcess->prepare( newSetup.maxSamplesPerBlock );
     syncModel();
 
     return AudioEffect::setupProcessing( newSetup );

@@ -48,16 +48,16 @@ class LFO {
          */
         inline float peek()
         {
+            // keep the accumulator within the bounds of the sample frequency (which may have become lower)
+            while ( _accumulator >= VST::SAMPLE_RATE )
+                _accumulator -= VST::SAMPLE_RATE;
+
             // the wave table offset to read from
             float SR_OVER_LENGTH = VST::SAMPLE_RATE / ( float ) TABLE_SIZE;
             int readOffset = ( _accumulator == 0.f ) ? 0 : ( int ) ( _accumulator / SR_OVER_LENGTH );
 
             // increment the accumulators read offset
             _accumulator += _rate;
-
-            // keep the accumulator within the bounds of the sample frequency
-            if ( _accumulator > VST::SAMPLE_RATE )
-                _accumulator -= VST::SAMPLE_RATE;
 
             // return the sample present at the calculated offset within the table
             return VST::TABLE[ readOffset ];

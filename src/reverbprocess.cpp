@@ -72,6 +72,24 @@ ReverbProcess::~ReverbProcess() {
     clearFilters();
 }
 
+void ReverbProcess::prepare( int maxBufferSize )
+{
+    createMixBuffers( _amountOfChannels, maxBufferSize );
+}
+
+void ReverbProcess::createMixBuffers( int numChannels, int bufferSize )
+{
+    // if the mix buffers weren't created yet or are too small
+    // delete existing buffers and create new ones to match properties
+
+    if ( _preMixBuffer == nullptr || _preMixBuffer->bufferSize < bufferSize || _preMixBuffer->amountOfChannels < numChannels ) {
+        delete _preMixBuffer;
+        delete _postMixBuffer;
+        _preMixBuffer  = new AudioBuffer( numChannels, bufferSize );
+        _postMixBuffer = new AudioBuffer( numChannels, bufferSize );
+    }
+}
+
 void ReverbProcess::mute()
 {
     if ( getMode() >= FREEZE_MODE )

@@ -104,6 +104,10 @@ class ReverbProcess {
         );
 
         void mute();
+
+        // creates the mix buffers for the largest block, so that process() doesn't have to
+
+        void prepare( int maxBufferSize );
         void setRoomSize( float value );
         float getRoomSize();
         void setDamp( float value );
@@ -154,6 +158,8 @@ class ReverbProcess {
 
         std::vector<combFilters*>    _combFilters;
         std::vector<allpassFilters*> _allpassFilters;
+
+        void createMixBuffers( int numChannels, int bufferSize );
 
         // ensures the pre- and post mix buffers match the appropriate amount of channels
         // and buffer size. this also clones the contents of given in buffer into the pre-mix buffer

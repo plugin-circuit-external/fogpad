@@ -93,7 +93,7 @@ class FogPadController : public EditControllerEx1, public IMidiMapping, public V
         typedef std::vector<UIMessageController*> UIMessageControllerList;
         UIMessageControllerList uiMessageControllers;
 
-        String128 defaultMessageText;
+        String128 defaultMessageText {};
 };
 
 //------------------------------------------------------------------------

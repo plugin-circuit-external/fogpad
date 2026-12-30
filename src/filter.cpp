@@ -191,7 +191,13 @@ void Filter::restore()
 
 void Filter::calculateParameters()
 {
-    _c  = 1.f / tan( VST::PI * _tempCutoff / VST::SAMPLE_RATE );
+    float cutoff = _tempCutoff;
+
+    // at low sample rates the cutoff range goes beyond half of it, where the filter isn't stable
+    if ( VST::SAMPLE_RATE < 2.f * VST::FILTER_MAX_FREQ )
+        cutoff = std::min( cutoff, .49f * VST::SAMPLE_RATE );
+
+    _c  = 1.f / tan( VST::PI * cutoff / VST::SAMPLE_RATE );
     _a1 = 1.f / ( 1.f + _resonance * _c + _c * _c );
     _a2 = 2.f * _a1;
     _a3 = _a1;

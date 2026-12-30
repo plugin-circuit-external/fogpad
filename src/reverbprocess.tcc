@@ -163,13 +163,7 @@ void ReverbProcess::process( SampleType** inBuffer, SampleType** outBuffer, int 
 template <typename SampleType>
 void ReverbProcess::prepareMixBuffers( SampleType** inBuffer, int numInChannels, int bufferSize )
 {
-    // if the pre mix buffer wasn't created yet or the buffer size has changed
-    // delete existing buffer and create new one to match properties
-
-    if ( _preMixBuffer == nullptr || _preMixBuffer->bufferSize != bufferSize ) {
-        delete _preMixBuffer;
-        _preMixBuffer = new AudioBuffer( numInChannels, bufferSize );
-    }
+    createMixBuffers( numInChannels, bufferSize );
 
     // clone the in buffer contents
     // note the clone is always cast to float as it is
@@ -184,14 +178,6 @@ void ReverbProcess::prepareMixBuffers( SampleType** inBuffer, int numInChannels,
             // clone into the pre mix buffer for pre-processing
             channelPremixBuffer[ i ] = ( float ) inChannelBuffer[ i ];
         }
-    }
-
-    // if the post mix buffer wasn't created yet or the buffer size has changed
-    // delete existing buffer and create new one to match properties
-
-    if ( _postMixBuffer == nullptr || _postMixBuffer->bufferSize != bufferSize ) {
-        delete _postMixBuffer;
-        _postMixBuffer = new AudioBuffer( numInChannels, bufferSize );
     }
 }
 
